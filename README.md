@@ -37,8 +37,6 @@ Column definitions are in the [data dictionary](docs/data_dictionary.md).
 
 The raw exports are cleaned by [`src/build_tables.py`](src/build_tables.py), with the same rules as the earlier projects, where each rule is explained step by step. Notebook 1 runs it, confirms every total matches those projects, and builds the one new table this project needs.
 
-*Notebooks 1–6 are done; notebook 7 is planned.*
-
 | Notebook | What it does | Questions |
 |---|---|---|
 | [`01_analysis_tables`](notebooks/01_analysis_tables.ipynb) | Build the cleaned tables, check they match the earlier projects, and put each channel's spend, new customers and contribution-margin LTV side by side, month by month | Foundation |
@@ -47,13 +45,11 @@ The raw exports are cleaned by [`src/build_tables.py`](src/build_tables.py), wit
 | [`04_channel_tests`](notebooks/04_channel_tests.ipynb) | The August 2025 Meta prospecting pause and the TikTok budget cut, judged on customers and lifetime value | Q29, Q30 |
 | [`05_international`](notebooks/05_international.ipynb) | Margin, LTV and CAC for Canada, the UK and Australia against the US | Q32 |
 | [`06_ltv_levers`](notebooks/06_ltv_levers.ipynb) | What retention messaging, refill products, bundles and the free-shipping threshold are worth | Q33 |
-| `07_budget_plan` | Next year's channel budget for a growth target at a target LTV:CAC | Q31 |
+| [`07_budget_plan`](notebooks/07_budget_plan.ipynb) | Next year's channel budget for a growth target at a target LTV:CAC | Q31 |
 
 ---
 
 ## 4. Results
-
-*Results so far: notebooks 2–6. Notebook 7 is planned.*
 
 LTV here is **contribution margin** per customer (after product cost, fulfilment, payment fees and refunds), and CAC is the channel's own spend per new customer on Shopify's records. Influencers are credited with customers who used their link or their discount code.
 
@@ -173,6 +169,18 @@ International customers come back just as often (35–37% within a year), so the
 
 *Refill and bundle sizes use the same illustrative take-up (one in ten), so they show which lever has room, not a forecast.*
 
+### Budget plan · [notebook 7](notebooks/07_budget_plan.ipynb)
+
+#### 9. For 15% more customers at 2:1 or better: double Google, fill partner capacity, trim Meta, stop TikTok (Q31)
+
+![Budget split](reports/figures/q31_budget_split.png)
+
+The plan puts each dollar where the next customer the ads actually cause is cheapest. It uses each channel's spend response and yearly cost drift (notebook 3), the share of its customers it really causes (Meta 72%, TikTok about 15%, from notebook 4) and its 24-month value (notebook 2). Because CAC rises every year, **the same budget would bring about 3% fewer customers**. The cheapest route to +15% costs **about \$599,000 of channel spend (+23%) at 2.24:1**. Even with no growth, moving money out of TikTok and Meta would buy the same customers for about \$85,000 less.
+
+![Growth vs LTV:CAC](reports/figures/q31_growth_vs_ltv_cac.png)
+
+A 2:1 floor allows about 20% growth. CAC barely moves through the year, so spend should follow demand: **October–December brings 30% of new customers and should get 30% of the budget** (about \$177,000), with November the biggest month. *The plan leans on Google, which has never been tested for incrementality and would run above any monthly spend seen so far: ramp it in steps and run a geo holdout before Q4.*
+
 ---
 
 ## 5. Recommendations
@@ -209,7 +217,8 @@ emberlane-shopify-scaling-decisions/
 │   ├── 03_spend_response.ipynb
 │   ├── 04_channel_tests.ipynb
 │   ├── 05_international.ipynb
-│   └── 06_ltv_levers.ipynb
+│   ├── 06_ltv_levers.ipynb
+│   └── 07_budget_plan.ipynb
 ├── src/
 │   └── build_tables.py # Cleaning rules from the earlier projects, as code
 ├── docs/

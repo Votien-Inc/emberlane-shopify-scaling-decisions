@@ -372,3 +372,34 @@ US web orders before and after the free-shipping threshold rose from \$75 to \$8
 | share_just_below, share_just_above | Share of orders with net sales within \$10 below / above the threshold in force (2024 rows use the same dollar bands). |
 | net_sales, shipping_charged, contribution_margin | Averages per order, USD. |
 
+## budget_plan_2027 (notebook 7)
+
+One row per paid or partner channel plus a total: the cheapest split for 15% more new customers.
+
+| Column | Meaning |
+|---|---|
+| spend_last_12m, spend_plan, change | Annual channel spend (media and partner fees), December 2025 - November 2026 and planned; change = plan ÷ last − 1. |
+| credited_last_12m, credited_plan | New customers credited to the channel (influencer link or code). Plan: last 12 months × (spend ratio)^planning elasticity ÷ (1 + yearly CAC drift); partners at constant CAC. |
+| caused_change | (credited_plan − credited_last_12m) × incrementality (Google 100%, Meta 72%, TikTok about 15%, partners 100%). |
+
+## budget_growth_frontier (notebook 7)
+
+One row per growth target from 0% to 30%.
+
+| Column | Meaning |
+|---|---|
+| growth_target, reached | Growth in new customers vs the last 12 months, and whether the plan reaches it. |
+| budget, new_customers | Channel spend and new customers of the cheapest plan reaching it. |
+| ltv_cac | Blended 24-month LTV:CAC: 24-month margin of all new customers ÷ channel spend. |
+| marginal_cost_per_caused_customer | What the last caused customer costs in that plan. |
+
+## budget_phasing_2027 (notebook 7)
+
+One row per month of 2027.
+
+| Column | Meaning |
+|---|---|
+| share_of_customers | Share of new customers arriving in that calendar month, December 2023 - November 2026. |
+| google_meta_cac | Google and Meta spend ÷ their credited new customers in that calendar month, same period. |
+| plan_spend | share_of_customers × the planned channel budget. |
+
