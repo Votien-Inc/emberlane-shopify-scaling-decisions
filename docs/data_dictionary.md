@@ -237,3 +237,63 @@ One row per cleaning step, orders and spend together: the table, what was done, 
 | cac_usd | spend_usd ÷ new_customers; blank when there is no spend or no new customer. |
 | margin_ltv_{N}m_sum | Contribution margin from these customers' orders in their first N months (3, 6, 12, 24), first order included, summed over the customers observed for N months. |
 | customers_{N}m_observed | Customers whose first order is at least N months before the cut-off. Average LTV = margin_ltv_{N}m_sum ÷ customers_{N}m_observed, for any grouping of rows. |
+
+## ltv_cac_by_channel (notebook 2)
+
+One row per paid or partner channel and horizon, plus a blended row. Influencers are credited with customers who used their link or their discount code.
+
+| Column | Meaning |
+|---|---|
+| channel, horizon_months | Credited channel; 12 or 24 months. Cohorts: first orders up to Nov 2025 (12 months) or Nov 2024 (24 months). |
+| new_customers, spend_usd | New customers and channel spend (media or partner fees) over those cohort months. The blended row counts all spend, support costs included. |
+| ltv | Average contribution margin per customer over the horizon, first order included. |
+| cac, cac_fully_loaded | spend_usd ÷ new_customers; fully loaded adds support costs per new customer over the same months. |
+| ltv_cac, ltv_cac_fully_loaded | ltv ÷ cac and ltv ÷ cac_fully_loaded. |
+
+## ltv_cac_by_campaign_type (notebook 2)
+
+Google and Meta campaign types, 12-month horizon. Untagged Google customers are shared across that month's tagged Google campaign types. Columns: channel, campaign_type, new_customers, spend_usd, ltv_12m, cac, ltv_cac_12m.
+
+## ltv_cac_by_cohort (notebook 2)
+
+12-month LTV:CAC by quarter of first order: blended (all spend) and Google, Meta and TikTok.
+
+## payback_by_channel (notebook 2)
+
+| Column | Meaning |
+|---|---|
+| channel | Paid or partner channel. |
+| cac | Channel spend ÷ credited new customers, all months. |
+| first_order_margin | Average contribution margin of the first order. |
+| payback_month, payback_month_fully_loaded | First month (0 = first order alone) in which cumulative margin per customer covers CAC (or CAC plus support costs per new customer). Blank if not reached. |
+| margin_24m | Average cumulative margin after 24 months. |
+| longest_observed_month | Longest horizon with at least 100 observed customers. |
+
+## cumulative_margin_by_channel (notebook 2)
+
+Average cumulative contribution margin per customer by month since the first order (0 to 36), one column per paid or partner channel. Each month uses only customers observed for that long.
+
+## spend_response_fit (notebook 3)
+
+One row per ad platform (Google, Meta, TikTok). Model: log(new customers) = a + b·log(media spend) + c·log(Direct + Organic search new customers) + g·years, fitted on monthly data.
+
+| Column | Meaning |
+|---|---|
+| channel, months | Ad platform and the number of months with both spend and customers. |
+| elasticity, ci_low, ci_high | b and its 95% confidence interval. 1 = constant returns; below 1 = diminishing returns. |
+| elasticity_yoy | b from the year-on-year check (each month against the same month a year earlier). |
+| cac_drift_per_year | Change in CAC over a year at the same spend, from g. |
+| r_squared | Share of the variation in log customers the model explains. |
+
+## marginal_cac_headroom (notebook 3)
+
+| Column | Meaning |
+|---|---|
+| monthly_spend_now, cac_now | Average monthly media spend and average CAC, December 2025 to November 2026. |
+| planning_elasticity | Lower end of the elasticity's 95% interval, capped at 1. |
+| marginal_cac_now | Cost of the next customer at today's spend in the planning case: cac_now ÷ planning_elasticity. |
+| ltv_24m | 24-month contribution margin per customer (ltv_cac_by_channel). |
+| spend_ceiling_x_now, monthly_spend_ceiling | Spend at which the planning-case marginal CAC reaches ltv_24m, as a multiple of today's spend and in dollars a month. Blank if the marginal CAC is above ltv_24m even at the lowest spend ever run. |
+| max_monthly_spend_seen | Highest monthly media spend in the data. |
+| years_until_cac_reaches_ltv | Years until cac_now, rising at cac_drift_per_year, reaches ltv_24m. 0 if it already has. |
+

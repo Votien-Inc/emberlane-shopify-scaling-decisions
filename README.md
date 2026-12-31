@@ -37,13 +37,13 @@ Column definitions are in the [data dictionary](docs/data_dictionary.md).
 
 The raw exports are cleaned by [`src/build_tables.py`](src/build_tables.py), with the same rules as the earlier projects, where each rule is explained step by step. Notebook 1 runs it, confirms every total matches those projects, and builds the one new table this project needs.
 
-*Notebook 1 is done; notebooks 2–7 are planned.*
+*Notebooks 1–3 are done; notebooks 4–7 are planned.*
 
 | Notebook | What it does | Questions |
 |---|---|---|
 | [`01_analysis_tables`](notebooks/01_analysis_tables.ipynb) | Build the cleaned tables, check they match the earlier projects, and put each channel's spend, new customers and contribution-margin LTV side by side, month by month | Foundation |
-| `02_ltv_cac_and_payback` | LTV:CAC by channel and cohort, and months to earn back acquisition cost | Q26, Q27 |
-| `03_spend_response` | Spend-response curves and marginal CAC by channel | Q28 |
+| [`02_ltv_cac_and_payback`](notebooks/02_ltv_cac_and_payback.ipynb) | LTV:CAC by channel and cohort, and months to earn back acquisition cost | Q26, Q27 |
+| [`03_spend_response`](notebooks/03_spend_response.ipynb) | Spend-response curves and marginal CAC by channel | Q28 |
 | `04_channel_tests` | The August 2025 Meta prospecting pause and the TikTok budget cut, judged on customers and lifetime value | Q29, Q30 |
 | `05_international` | Margin, LTV and CAC for Canada, the UK and Australia against the US | Q32 |
 | `06_ltv_levers` | What retention messaging, refill products, bundles and the free-shipping threshold are worth | Q33 |
@@ -53,7 +53,72 @@ The raw exports are cleaned by [`src/build_tables.py`](src/build_tables.py), wit
 
 ## 4. Results
 
-*To come.*
+*Results so far: notebooks 2–3. Notebooks 4–7 are planned.*
+
+LTV here is **contribution margin** per customer (after product cost, fulfilment, payment fees and refunds), and CAC is the channel's own spend per new customer on Shopify's records. Influencers are credited with customers who used their link or their discount code.
+
+### LTV:CAC and payback · [notebook 2](notebooks/02_ltv_cac_and_payback.ipynb)
+
+#### 1. Only pop-up events clear 3:1; the business as a whole runs at 2.4:1 (Q26)
+
+![LTV:CAC by channel](reports/figures/q26_ltv_cac_by_channel.png)
+
+On 24-month margin, pop-ups return **3.7:1** (3.2:1 with a share of support costs). Google (2.3:1) and affiliates (2.1:1) come next; influencers (1.7:1) and Meta (1.4:1) earn back their cost with little to spare. **TikTok returns 0.8:1**: its customers bring \$61 of margin in two years against a \$75 CAC.
+
+| Campaign type (12-month margin) | CAC | LTV | LTV:CAC |
+|---|---|---|---|
+| Google brand search | \$26.63 | \$96.24 | 3.6 : 1 |
+| Google Shopping / non-brand / Performance Max | \$41.77–46.07 | \$75.44–79.17 | 1.7–1.8 : 1 |
+| Meta prospecting | \$56.00 | \$71.78 | 1.3 : 1 |
+| Meta retargeting | \$130.88 | \$77.70 | **0.6 : 1** |
+
+<details>
+<summary>LTV:CAC by cohort</summary>
+
+![LTV:CAC by cohort](reports/figures/q26_ltv_cac_by_cohort.png)
+
+Each channel's 12-month ratio has stayed in a narrow band since launch (blended 1.8–2.2, Google 1.8–2.2, Meta 1.1–1.4, TikTok 0.7–0.8). Rising CAC hasn't pushed any channel across a threshold, but none has improved either.
+</details>
+
+#### 2. Pop-ups, Google and affiliates pay back on the first order; Meta takes 7 months; TikTok hasn't paid back (Q27)
+
+![Payback curves](reports/figures/q27_payback_curves.png)
+
+| Channel | CAC | First-order margin | Payback month | Fully loaded |
+|---|---|---|---|---|
+| Pop-up event | \$28.20 | \$61.05 | 0 (first order) | 0 |
+| Affiliate | \$34.06 | \$40.69 | 0 | 0 |
+| Google Ads | \$43.83 | \$53.27 | 0 | 0 |
+| Influencer | \$49.24 | \$37.98 | 7 | 11 |
+| Meta Ads | \$63.48 | \$47.24 | 7 | 10 |
+| Pinterest Ads | \$85.30 | \$44.08 | 19 | 23 |
+| TikTok Ads | \$78.75 | \$46.86 | not within the data | not within the data |
+
+After two years TikTok's customers are still \$17.58 short of their CAC.
+
+*These ratios use last-click credit. Brand search in particular may look better than it is, because it catches people who were already looking for Emberlane; notebook 4 tests how much demand Meta really creates.*
+
+### Spend response and marginal CAC · [notebook 3](notebooks/03_spend_response.ipynb)
+
+#### 3. Extra spend has bought customers at the average CAC; what raises CAC is time (Q28)
+
+![Spend against new customers](reports/figures/q28_spend_vs_customers.png)
+
+A spend-response model for each ad platform (controlling for season and for drift over time) finds **no diminishing returns within the budgets run so far**: 10% more spend has brought about 10% more customers on Google, Meta and TikTok. At the same spend, though, a customer costs more every year: about **10% more on Google, 7% on Meta and 14% on TikTok**.
+
+#### 4. Google has room to grow; Meta is at its limit and TikTok is past it (Q28)
+
+![Marginal CAC against spend](reports/figures/q28_marginal_cac.png)
+
+The planning case assumes the most diminishing returns the data allows.
+
+| Channel | Average CAC (last 12 months) | Next customer, planning case | 24-month margin per customer | Verdict |
+|---|---|---|---|---|
+| Google Ads | \$48.23 | \$64.16 | \$90.72 | Room to about 4x today's spend, though above \$17.7k a month (the most ever spent) it's untested |
+| Meta Ads | \$68.53 | \$81.73 | \$80.48 | At its limit; at the current drift its average CAC reaches its margin in about 2.6 years |
+| TikTok Ads | \$81.73 | \$90.36 | \$61.17 | Loses money at every spend level seen |
+
+Partner channels are limited by supply rather than budget: pop-ups (\$22–34 per customer) by the number of events, affiliates (\$31–36) by the partner network, and influencers (\$39–72) by which creators are booked.
 
 ---
 
@@ -86,7 +151,9 @@ emberlane-shopify-scaling-decisions/
 │   ├── raw/            # 13 source exports (Shopify, ad platforms, GA4, 3PLs, FX, finance)
 │   └── processed/      # Cleaned tables (created by the notebooks, not committed)
 ├── notebooks/
-│   └── 01_analysis_tables.ipynb
+│   ├── 01_analysis_tables.ipynb
+│   ├── 02_ltv_cac_and_payback.ipynb
+│   └── 03_spend_response.ipynb
 ├── src/
 │   └── build_tables.py # Cleaning rules from the earlier projects, as code
 ├── docs/
