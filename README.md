@@ -37,7 +37,7 @@ Column definitions are in the [data dictionary](docs/data_dictionary.md).
 
 The raw exports are cleaned by [`src/build_tables.py`](src/build_tables.py), with the same rules as the earlier projects, where each rule is explained step by step. Notebook 1 runs it, confirms every total matches those projects, and builds the one new table this project needs.
 
-*Notebooks 1–4 are done; notebooks 5–7 are planned.*
+*Notebooks 1–5 are done; notebooks 6–7 are planned.*
 
 | Notebook | What it does | Questions |
 |---|---|---|
@@ -45,7 +45,7 @@ The raw exports are cleaned by [`src/build_tables.py`](src/build_tables.py), wit
 | [`02_ltv_cac_and_payback`](notebooks/02_ltv_cac_and_payback.ipynb) | LTV:CAC by channel and cohort, and months to earn back acquisition cost | Q26, Q27 |
 | [`03_spend_response`](notebooks/03_spend_response.ipynb) | Spend-response curves and marginal CAC by channel | Q28 |
 | [`04_channel_tests`](notebooks/04_channel_tests.ipynb) | The August 2025 Meta prospecting pause and the TikTok budget cut, judged on customers and lifetime value | Q29, Q30 |
-| `05_international` | Margin, LTV and CAC for Canada, the UK and Australia against the US | Q32 |
+| [`05_international`](notebooks/05_international.ipynb) | Margin, LTV and CAC for Canada, the UK and Australia against the US | Q32 |
 | `06_ltv_levers` | What retention messaging, refill products, bundles and the free-shipping threshold are worth | Q33 |
 | `07_budget_plan` | Next year's channel budget for a growth target at a target LTV:CAC | Q31 |
 
@@ -53,7 +53,7 @@ The raw exports are cleaned by [`src/build_tables.py`](src/build_tables.py), wit
 
 ## 4. Results
 
-*Results so far: notebooks 2–4. Notebooks 5–7 are planned.*
+*Results so far: notebooks 2–5. Notebooks 6–7 are planned.*
 
 LTV here is **contribution margin** per customer (after product cost, fulfilment, payment fees and refunds), and CAC is the channel's own spend per new customer on Shopify's records. Influencers are credited with customers who used their link or their discount code.
 
@@ -142,6 +142,18 @@ TikTok's own report put a purchase at \$35; on Shopify a new customer cost \$75.
 
 Against the same months a year earlier, the April 2026 cut saved about **\$3,800 a month** and cost about 46 TikTok-credited customers a month, worth at most \$2,800 in two-year margin. Total new customers didn't measurably fall. The budget that's left costs \$94 per customer.
 
+### International · [notebook 5](notebooks/05_international.ipynb)
+
+#### 7. International orders keep a third to two-thirds less margin, lost mostly to shipping and tax-inclusive prices (Q32)
+
+![Margin bridge by country](reports/figures/q32_margin_bridge.png)
+
+Canada, the UK and Australia are 13% of orders. Baskets are the same size, but abroad the 3PL charges about \$29 an order against \$13 at home while customers pay about \$6, so **every international order loses about \$15 more on shipping**. UK and Australian shelf prices include VAT/GST, which takes another \$15 and \$9 an order. Margin per order: **US \$52, Canada \$34, Australia \$25, UK \$15**, and the UK is falling with the pound.
+
+![LTV:CAC by country](reports/figures/q32_ltv_cac_by_country.png)
+
+International customers come back just as often (35–37% within a year), so the problem is unit economics, not demand. On 24-month margin the UK only just covers its acquisition cost (1.0:1) and Australia manages 1.4:1, against 1.8:1 for Canada and 2.8:1 for the US. Charging international shipping at cost would lift Canada to 2.7:1. *Ad spend isn't split by country, so CAC assumes each channel costs the same per customer everywhere.*
+
 ---
 
 ## 5. Recommendations
@@ -176,7 +188,8 @@ emberlane-shopify-scaling-decisions/
 │   ├── 01_analysis_tables.ipynb
 │   ├── 02_ltv_cac_and_payback.ipynb
 │   ├── 03_spend_response.ipynb
-│   └── 04_channel_tests.ipynb
+│   ├── 04_channel_tests.ipynb
+│   └── 05_international.ipynb
 ├── src/
 │   └── build_tables.py # Cleaning rules from the earlier projects, as code
 ├── docs/

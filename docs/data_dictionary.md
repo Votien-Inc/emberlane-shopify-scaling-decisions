@@ -320,3 +320,32 @@ TikTok, Meta and Google. First-order value and margin, share using the welcome c
 
 TikTok spend, TikTok-credited new customers and all new customers per day, and TikTok CAC, for the four months before and after the 1 April 2026 cut and the same months a year earlier.
 
+## international_per_order (notebook 5)
+
+One row per shipping country (US, CA, GB, AU), averages per valid order in USD.
+
+| Column | Meaning |
+|---|---|
+| orders, units | Valid orders and average units per order. |
+| net_revenue, shipping_charged, product_cost, fulfilment, payment_fees, contribution_margin, margin_pct | Average per order; margin_pct = contribution margin ÷ (net revenue + shipping charged). |
+| us_margin | US contribution margin per order, the start of the bridge (blank for the US). |
+| tax_included_in_price | VAT (UK, 20%) or GST (Australia, 10%) collected inside the shelf price: net revenue × rate. |
+| currency_and_local_prices | US net revenue − (country net revenue + tax_included_in_price). |
+| shipping_cost_not_recovered | (fulfilment − shipping charged) minus the same gap in the US. |
+| other | Remainder, mainly payment fees. |
+
+## international_ltv_cac (notebook 5)
+
+One row per country of the first order; customers acquired December 2022 - November 2024.
+
+| Column | Meaning |
+|---|---|
+| customers, paid_share, came_back_12m | New customers, share credited to a paid or partner channel, share ordering again within 12 months. |
+| ltv_24m | Average 24-month contribution margin per customer. |
+| cac | Average of each customer's credited-channel 24-month CAC (ltv_cac_by_channel); organic and owned channels count as zero. |
+| ltv_cac | ltv_24m ÷ cac. |
+| orders_per_customer_24m | Orders per customer in the 24-month window (international only). |
+| ltv_shipping_at_cost, ratio_shipping_at_cost | LTV and LTV:CAC if every order carried shipping_cost_not_recovered. |
+| ltv_shipping_and_ex_tax_price, ratio_shipping_and_ex_tax_price | As above, plus prices raised by the tax rate in the UK and Australia. |
+| ratio_24m_now | ltv_24m ÷ cac. |
+
