@@ -138,6 +138,102 @@ Columns: `Day`, `Campaign`, `Campaign type` (Search, Shopping, Performance Max),
 
 # Processed tables
 
-Created in `data/processed/` by the notebooks (notebook 1 unless stated). Money is in USD without sales tax, converted at the order month's average rate.
+Created in `data/processed/` by `src/build_tables.py` (run from notebook 1) unless stated. Money is in USD without sales tax, converted at the order month's average rate.
 
-*Added as the notebooks are built.*
+## fact_orders: one row per order
+
+Test orders are removed; wholesale and cancelled orders are kept and flagged.
+
+| Column | Meaning |
+|---|---|
+| order_id, order_number | Shopify order ID and order number (without `#`). |
+| order_ts, order_date, order_month | Order time (store-local), date and YYYY-MM. |
+| customer_key | The person after duplicate accounts are merged: the oldest Customer ID in the group, or `guest:` + email for buyers with no account. |
+| customer_order_seq, is_first_order | Position among the person's valid orders (1 = first); blank for orders that are not valid. |
+| country, currency, fx_rate | Shipping country, order currency and the USD rate used. |
+| gross_sales_usd, discount_usd, net_sales_usd | Goods value before discount, discount, and goods value after discount. UK and Australian VAT/GST is removed. |
+| refund_usd | Refunds on the ex-tax, ex-shipping basis, capped at net sales; 0 on cancelled orders. |
+| net_revenue_usd | Net sales minus refunds; 0 for cancelled orders. |
+| shipping_revenue_usd | Shipping charged to the customer; 0 for cancelled orders. |
+| cogs_usd | Product cost at the unit cost in force on the order date; 0 for cancelled orders. |
+| fulfillment_cost_usd | 3PL pick, pack, packaging, postage and surcharges, including reships. |
+| payment_fee_usd | Shopify Payments fee: 2.9% + $0.30 of the total charged online, 2.7% at POS, 0 if voided. |
+| contribution_margin_usd | net_revenue + shipping_revenue − cogs − fulfillment_cost − payment_fee. |
+| units | Items in the order. |
+| financial_status, is_cancelled, is_wholesale, in_scope, is_valid | Status flags. **Valid** = in scope (not wholesale) and not cancelled. |
+| source, pos_location | `web`, `pos` or `shopify_draft_order`; the pop-up event for POS sales. |
+| discount_code, discount_type | Code used (upper-case) and its type: None, Welcome, Loyalty, Black Friday, Seasonal sale, Pop-up, Influencer, Affiliate. |
+| attribution_rule, channel, channel_group, campaign, campaign_type | Last-click channel of the order and the rule that set it (1 POS, 2 UTM, 3 click ID, 4 referrer, 5 Direct), as in the CAC project. |
+| utm_campaign | The order's UTM campaign tag (lower-case), used to match ad-platform campaigns. |
+
+## fact_order_lines: one row per order line
+
+| Column | Meaning |
+|---|---|
+| order_line_id, order_id | Line and order IDs. |
+| sku, product_title, category | Product, after SKU repairs. |
+| qty | Quantity. |
+| line_gross_usd, line_discount_usd, line_net_usd | Line value before discount, discount, and after discount (ex-tax). |
+| unit_cost_usd, line_cogs_usd | Unit cost in force on the order date, and qty × unit cost. |
+| order_date, customer_key, is_first_order, is_valid | Copied from the order. |
+
+## dim_customers: one row per new customer
+
+One row per person with at least one valid order, described by their first valid order.
+
+| Column | Meaning |
+|---|---|
+| customer_key | As in fact_orders. |
+| first_order_id, first_order_date | The first valid order. |
+| cohort_month | YYYY-MM of the first order: the customer's monthly cohort. |
+| first_order_country | Shipping country of the first order. |
+| acquisition_channel, acquisition_channel_group, acquisition_campaign, acquisition_campaign_type | Channel, group, campaign and campaign type of the first order. |
+| first_discount_code, first_discount_type | Discount code and type on the first order. |
+| first_order_net_revenue_usd, first_order_margin_usd, first_order_units | Value of the first order. |
+| first_product_sku, first_product, first_product_category | The highest-value line of the first order. |
+| n_accounts | Shopify accounts merged into this person (0 for guest-only buyers). |
+| accepts_email, accepts_sms | Marketing consent on any of their accounts. |
+| is_guest_only | True if the person never created an account. |
+
+## spend_daily: one row per ad platform, campaign and day
+
+Google Ads, Meta Ads and TikTok Ads. Pinterest has no daily export and appears only in `spend_monthly`.
+
+| Column | Description |
+|---|---|
+| date, month | Day and `YYYY-MM` month. |
+| channel | Google Ads, Meta Ads, TikTok Ads (same names as `fact_orders.channel`). |
+| campaign_key | Campaign name in the format of `fact_orders.utm_campaign`. Meta's relaunched `PROS_ADV+_Shopping_v2` maps to `pros_advantage+_shopping`, the tag its ads kept. |
+| campaign_type | Same values as `fact_orders.campaign_type`. |
+| spend_usd, impressions, clicks | As reported by the platform. |
+| platform_conversions, platform_conversion_value_usd | Purchases the platform credits to itself, by its own attribution rules (Google: data-driven, fractional; Meta: 7-day click and 1-day view). New and returning customers alike. |
+
+## spend_monthly: one row per month, channel, campaign type and cost type
+
+Every marketing cost: the three ad platforms plus the finance sheet.
+
+| Column | Description |
+|---|---|
+| month | `YYYY-MM`. |
+| channel | Ad platforms and partner channels use the `fact_orders.channel` names. Support costs use Creative production, SEO agency, Email & SMS platform. |
+| channel_group | Paid ads, Partners, Support. |
+| cost_type | Media (ad spend), Partner fees (influencers, affiliates, pop-up booths), Support costs (creative, SEO, email and SMS platform). |
+| campaign_type | As in `spend_daily`; Prospecting for Pinterest; blank for other costs. |
+| source | Google report, Meta report, TikTok report or Finance sheet. |
+| spend_usd | Cost in USD. Can be negative where a credit note exceeds the month's fees. |
+| impressions, clicks, platform_conversions, platform_conversion_value_usd | Summed from `spend_daily`; blank for finance-sheet costs. |
+
+## cleaning_log
+
+One row per cleaning step, orders and spend together: the table, what was done, and how many rows it touched.
+
+## channel_month: one row per acquisition channel and month (notebook 1)
+
+| Column | Meaning |
+|---|---|
+| month, channel, channel_group | Month (`YYYY-MM`) and acquisition channel, as in `dim_customers`. |
+| spend_usd | Spend traceable to the channel: ad media for Google, Meta, TikTok and Pinterest; partner fees for influencers, affiliates and pop-up events. 0 for organic and owned channels. Support costs are not included (see `spend_monthly`). |
+| new_customers | New customers whose first order that month is credited to the channel. |
+| cac_usd | spend_usd ÷ new_customers; blank when there is no spend or no new customer. |
+| margin_ltv_{N}m_sum | Contribution margin from these customers' orders in their first N months (3, 6, 12, 24), first order included, summed over the customers observed for N months. |
+| customers_{N}m_observed | Customers whose first order is at least N months before the cut-off. Average LTV = margin_ltv_{N}m_sum ÷ customers_{N}m_observed, for any grouping of rows. |

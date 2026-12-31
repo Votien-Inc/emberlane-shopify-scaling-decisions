@@ -27,6 +27,7 @@ The questions, definitions and data sources are in [docs/business_questions.md](
 | **Source** | Shopify orders, line items, products, refunds and customers; Meta, Google and TikTok ad reports; GA4 traffic; off-platform marketing costs; two 3PL warehouses' invoices; monthly FX rates (a synthetic dataset; see the [disclaimer](#data-disclaimer)) |
 | **Time range** | December 2022 – November 2026 (4 years); every customer's first order is inside the data |
 | **Markets** | US, Canada, UK and Australia, converted to USD and shown without sales tax |
+| **After cleaning** | 81,740 valid orders · 46,805 new customers · $7.81M net revenue · $3.94M contribution margin · $1.85M marketing spend |
 
 Column definitions are in the [data dictionary](docs/data_dictionary.md).
 
@@ -34,11 +35,13 @@ Column definitions are in the [data dictionary](docs/data_dictionary.md).
 
 ## 3. Approach
 
-*Planned notebooks; each is linked once it is built.*
+The raw exports are cleaned by [`src/build_tables.py`](src/build_tables.py), with the same rules as the earlier projects, where each rule is explained step by step. Notebook 1 runs it, confirms every total matches those projects, and builds the one new table this project needs.
+
+*Notebook 1 is done; notebooks 2–7 are planned.*
 
 | Notebook | What it does | Questions |
 |---|---|---|
-| `01_clean_and_model` | Clean the Shopify, ad-platform and cost exports; merge duplicate customers; credit each new customer to the channel of their first order; build monthly spend and contribution margin per order | Foundation |
+| [`01_analysis_tables`](notebooks/01_analysis_tables.ipynb) | Build the cleaned tables, check they match the earlier projects, and put each channel's spend, new customers and contribution-margin LTV side by side, month by month | Foundation |
 | `02_ltv_cac_and_payback` | LTV:CAC by channel and cohort, and months to earn back acquisition cost | Q26, Q27 |
 | `03_spend_response` | Spend-response curves and marginal CAC by channel | Q28 |
 | `04_channel_tests` | The August 2025 Meta prospecting pause and the TikTok budget cut, judged on customers and lifetime value | Q29, Q30 |
@@ -73,7 +76,7 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-Run the notebooks in `notebooks/` in order. The notebooks use paths relative to `notebooks/`, so open them from inside the repository. Notebook 1 rebuilds `data/processed/`.
+Run the notebooks in `notebooks/` in order. The notebooks use paths relative to `notebooks/`, so open them from inside the repository. Notebook 1 rebuilds `data/processed/` (or run `python src/build_tables.py` from the repository root).
 
 ### Repository structure
 
@@ -83,6 +86,9 @@ emberlane-shopify-scaling-decisions/
 │   ├── raw/            # 13 source exports (Shopify, ad platforms, GA4, 3PLs, FX, finance)
 │   └── processed/      # Cleaned tables (created by the notebooks, not committed)
 ├── notebooks/
+│   └── 01_analysis_tables.ipynb
+├── src/
+│   └── build_tables.py # Cleaning rules from the earlier projects, as code
 ├── docs/
 │   ├── business_questions.md
 │   └── data_dictionary.md
