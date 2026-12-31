@@ -349,3 +349,26 @@ One row per country of the first order; customers acquired December 2022 - Novem
 | ltv_shipping_and_ex_tax_price, ratio_shipping_and_ex_tax_price | As above, plus prices raised by the tax rate in the UK and Australia. |
 | ratio_24m_now | ltv_24m ÷ cac. |
 
+## ltv_levers (notebook 6)
+
+One row per lever for raising LTV.
+
+| Column | Meaning |
+|---|---|
+| lever | Retention emails and texts, higher free-shipping threshold, refill reminders, bundles. |
+| evidence | Measured in the data, or illustrative (one in ten take-up). |
+| extra_margin_per_customer_24m | Extra 24-month contribution margin per customer. Emails: repeat-order margin in the first 12 months, subscribers minus non-subscribers. Threshold: season-adjusted change in margin per order × 24-month orders per customer. Refills: 10% of diffuser buyers who haven't refilled add a refill to an order. Bundles: 10% of single-item orders gain a second item at 10% off. |
+| running_cost | What the lever costs to run. |
+| share_of_ltv | extra_margin_per_customer_24m ÷ the 24-month baseline LTV. |
+
+## free_shipping_threshold_test (notebook 6)
+
+US web orders before and after the free-shipping threshold rose from \$75 to \$85 on 1 March 2025, with the same months of 2024 for the season.
+
+| Column | Meaning |
+|---|---|
+| period | Jan-Feb or Mar-Jun, 2024 or 2025. |
+| orders_per_day, free_shipping_share | Orders a day; share with no shipping charge. |
+| share_just_below, share_just_above | Share of orders with net sales within \$10 below / above the threshold in force (2024 rows use the same dollar bands). |
+| net_sales, shipping_charged, contribution_margin | Averages per order, USD. |
+

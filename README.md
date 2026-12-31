@@ -37,7 +37,7 @@ Column definitions are in the [data dictionary](docs/data_dictionary.md).
 
 The raw exports are cleaned by [`src/build_tables.py`](src/build_tables.py), with the same rules as the earlier projects, where each rule is explained step by step. Notebook 1 runs it, confirms every total matches those projects, and builds the one new table this project needs.
 
-*Notebooks 1–5 are done; notebooks 6–7 are planned.*
+*Notebooks 1–6 are done; notebook 7 is planned.*
 
 | Notebook | What it does | Questions |
 |---|---|---|
@@ -46,14 +46,14 @@ The raw exports are cleaned by [`src/build_tables.py`](src/build_tables.py), wit
 | [`03_spend_response`](notebooks/03_spend_response.ipynb) | Spend-response curves and marginal CAC by channel | Q28 |
 | [`04_channel_tests`](notebooks/04_channel_tests.ipynb) | The August 2025 Meta prospecting pause and the TikTok budget cut, judged on customers and lifetime value | Q29, Q30 |
 | [`05_international`](notebooks/05_international.ipynb) | Margin, LTV and CAC for Canada, the UK and Australia against the US | Q32 |
-| `06_ltv_levers` | What retention messaging, refill products, bundles and the free-shipping threshold are worth | Q33 |
+| [`06_ltv_levers`](notebooks/06_ltv_levers.ipynb) | What retention messaging, refill products, bundles and the free-shipping threshold are worth | Q33 |
 | `07_budget_plan` | Next year's channel budget for a growth target at a target LTV:CAC | Q31 |
 
 ---
 
 ## 4. Results
 
-*Results so far: notebooks 2–5. Notebooks 6–7 are planned.*
+*Results so far: notebooks 2–6. Notebook 7 is planned.*
 
 LTV here is **contribution margin** per customer (after product cost, fulfilment, payment fees and refunds), and CAC is the channel's own spend per new customer on Shopify's records. Influencers are credited with customers who used their link or their discount code.
 
@@ -154,6 +154,25 @@ Canada, the UK and Australia are 13% of orders. Baskets are the same size, but a
 
 International customers come back just as often (35–37% within a year), so the problem is unit economics, not demand. On 24-month margin the UK only just covers its acquisition cost (1.0:1) and Australia manages 1.4:1, against 1.8:1 for Canada and 2.8:1 for the US. Charging international shipping at cost would lift Canada to 2.7:1. *Ad spend isn't split by country, so CAC assumes each channel costs the same per customer everywhere.*
 
+### LTV levers · [notebook 6](notebooks/06_ltv_levers.ipynb)
+
+#### 8. Bundles are the cheapest way to raise LTV; emails, refills and a higher shipping threshold barely move it (Q33)
+
+![Margin per order by items](reports/figures/q33_margin_by_items.png)
+
+55% of orders hold a single item. Because the 3PL charges mostly per parcel, a second item adds \$28 of margin while fulfilment rises only \$2.50, and orders with a gift set already earn about \$20 more.
+
+![LTV levers](reports/figures/q33_ltv_levers.png)
+
+| Lever | What the data shows |
+|---|---|
+| Retention emails and texts | Credited with \$190k–220k a year of repeat margin on last click, but subscribers come back no more often than non-subscribers (35–36%), and texts launching in 2024 didn't lift the repeat rate. Needs a holdout to prove any value. |
+| Free-shipping threshold \$75 → \$85 (Mar 2025) | Season-adjusted, customers paid \$1.24 more shipping but bought \$2.44 less, so margin per order fell \$0.35. |
+| Refill reminders | Only 6.6% of diffuser buyers refill within a year, and under a fifth of customers buy a diffuser: a small pool. |
+| Bundles | One in ten single-item orders becoming a two-item bundle at 10% off would add \$2.34 per customer, more than the other three combined. |
+
+*Refill and bundle sizes use the same illustrative take-up (one in ten), so they show which lever has room, not a forecast.*
+
 ---
 
 ## 5. Recommendations
@@ -189,7 +208,8 @@ emberlane-shopify-scaling-decisions/
 │   ├── 02_ltv_cac_and_payback.ipynb
 │   ├── 03_spend_response.ipynb
 │   ├── 04_channel_tests.ipynb
-│   └── 05_international.ipynb
+│   ├── 05_international.ipynb
+│   └── 06_ltv_levers.ipynb
 ├── src/
 │   └── build_tables.py # Cleaning rules from the earlier projects, as code
 ├── docs/
