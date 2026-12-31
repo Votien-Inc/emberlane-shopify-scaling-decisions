@@ -297,3 +297,26 @@ One row per ad platform (Google, Meta, TikTok). Model: log(new customers) = a + 
 | max_monthly_spend_seen | Highest monthly media spend in the data. |
 | years_until_cac_reaches_ltv | Years until cac_now, rising at cac_drift_per_year, reaches ltv_24m. 0 if it already has. |
 
+## meta_pause_test (notebook 4)
+
+The Meta prospecting pause (11-24 August 2025) against a baseline of 21 July - 10 August and 25 August - 21 September.
+
+| Column | Meaning |
+|---|---|
+| series | Meta-credited new customers, all new customers except creator-code users, Organic social, Direct. |
+| baseline_per_day | Average new customers a day in the baseline weeks. |
+| season_factor | Pause-window average ÷ baseline average for the same calendar dates in 2023 and 2024 (averaged). |
+| expected_per_day, actual_per_day, change_per_day | Baseline × season factor; the actual average during the pause; their difference. |
+
+## meta_reported_vs_caused (notebook 4)
+
+Meta prospecting in the baseline weeks: purchases a day reported by Meta, new customers a day credited by Shopify (last click), and customers a day caused (credited × incrementality from the pause), each with spend ÷ customers as cost_per_customer.
+
+## tiktok_vs_paid_channels (notebook 4)
+
+TikTok, Meta and Google. First-order value and margin, share using the welcome code, share ordering again within 12 months and orders in 12 months (customers acquired at least a year before the cut-off); platform-reported cost per purchase (all time); Shopify CAC, 24-month margin and LTV:CAC from ltv_cac_by_channel.
+
+## tiktok_cut_test (notebook 4)
+
+TikTok spend, TikTok-credited new customers and all new customers per day, and TikTok CAC, for the four months before and after the 1 April 2026 cut and the same months a year earlier.
+

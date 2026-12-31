@@ -37,14 +37,14 @@ Column definitions are in the [data dictionary](docs/data_dictionary.md).
 
 The raw exports are cleaned by [`src/build_tables.py`](src/build_tables.py), with the same rules as the earlier projects, where each rule is explained step by step. Notebook 1 runs it, confirms every total matches those projects, and builds the one new table this project needs.
 
-*Notebooks 1–3 are done; notebooks 4–7 are planned.*
+*Notebooks 1–4 are done; notebooks 5–7 are planned.*
 
 | Notebook | What it does | Questions |
 |---|---|---|
 | [`01_analysis_tables`](notebooks/01_analysis_tables.ipynb) | Build the cleaned tables, check they match the earlier projects, and put each channel's spend, new customers and contribution-margin LTV side by side, month by month | Foundation |
 | [`02_ltv_cac_and_payback`](notebooks/02_ltv_cac_and_payback.ipynb) | LTV:CAC by channel and cohort, and months to earn back acquisition cost | Q26, Q27 |
 | [`03_spend_response`](notebooks/03_spend_response.ipynb) | Spend-response curves and marginal CAC by channel | Q28 |
-| `04_channel_tests` | The August 2025 Meta prospecting pause and the TikTok budget cut, judged on customers and lifetime value | Q29, Q30 |
+| [`04_channel_tests`](notebooks/04_channel_tests.ipynb) | The August 2025 Meta prospecting pause and the TikTok budget cut, judged on customers and lifetime value | Q29, Q30 |
 | `05_international` | Margin, LTV and CAC for Canada, the UK and Australia against the US | Q32 |
 | `06_ltv_levers` | What retention messaging, refill products, bundles and the free-shipping threshold are worth | Q33 |
 | `07_budget_plan` | Next year's channel budget for a growth target at a target LTV:CAC | Q31 |
@@ -53,7 +53,7 @@ The raw exports are cleaned by [`src/build_tables.py`](src/build_tables.py), wit
 
 ## 4. Results
 
-*Results so far: notebooks 2–3. Notebooks 4–7 are planned.*
+*Results so far: notebooks 2–4. Notebooks 5–7 are planned.*
 
 LTV here is **contribution margin** per customer (after product cost, fulfilment, payment fees and refunds), and CAC is the channel's own spend per new customer on Shopify's records. Influencers are credited with customers who used their link or their discount code.
 
@@ -120,6 +120,28 @@ The planning case assumes the most diminishing returns the data allows.
 
 Partner channels are limited by supply rather than budget: pop-ups (\$22–34 per customer) by the number of events, affiliates (\$31–36) by the partner network, and influencers (\$39–72) by which creators are booked.
 
+### Channel tests · [notebook 4](notebooks/04_channel_tests.ipynb)
+
+#### 5. Pausing Meta prospecting cost about 6 customers a day, hidden by creator posts the same fortnight (Q29)
+
+![The Meta pause](reports/figures/q29_meta_pause.png)
+
+Meta prospecting was switched off from 11 to 24 August 2025. On the raw totals nothing happened, because two creators' discount codes went live that same fortnight. With creator-code customers left out and the season adjusted for, total new customers fell by about 6 a day while Meta-credited customers fell by about 9. **Meta prospecting really caused about 72% of the customers credited to it** (85% without the season adjustment). Two weeks is short, so the 95% range is wide (6–100%).
+
+![Meta reported vs caused](reports/figures/q29_meta_reported_vs_caused.png)
+
+Per customer it really caused, Meta prospecting costs **\$72–84**, against \$80 of 24-month margin: **roughly break-even**, not the 1.4:1 that last-click credit suggests.
+
+#### 6. TikTok's customers came back less often, and cutting its budget was the right call (Q30)
+
+![TikTok reported vs real](reports/figures/q30_tiktok_reported_vs_real.png)
+
+TikTok's own report put a purchase at \$35; on Shopify a new customer cost \$75. First orders were similar to Meta's (\$92 against \$95), but **only 20% of TikTok customers ordered again within a year, against 36%** for Meta and Google.
+
+![The TikTok cut](reports/figures/q30_tiktok_cut.png)
+
+Against the same months a year earlier, the April 2026 cut saved about **\$3,800 a month** and cost about 46 TikTok-credited customers a month, worth at most \$2,800 in two-year margin. Total new customers didn't measurably fall. The budget that's left costs \$94 per customer.
+
 ---
 
 ## 5. Recommendations
@@ -153,7 +175,8 @@ emberlane-shopify-scaling-decisions/
 ├── notebooks/
 │   ├── 01_analysis_tables.ipynb
 │   ├── 02_ltv_cac_and_payback.ipynb
-│   └── 03_spend_response.ipynb
+│   ├── 03_spend_response.ipynb
+│   └── 04_channel_tests.ipynb
 ├── src/
 │   └── build_tables.py # Cleaning rules from the earlier projects, as code
 ├── docs/
