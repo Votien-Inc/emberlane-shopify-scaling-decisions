@@ -1,0 +1,54 @@
+Handle,Title,SKU,Product Category,Vendor,Price (USD),Unit Cost (USD),Weight (g),Status,Created At,Updated At
+cedar-smoke-soy-candle,Cedar & Smoke Soy Candle,EMB-CAN-001,candles,Emberlane Home Co.,40.0,10.26,520,active,2022-11-14,2025-01-15
+fig-leaf-soy-candle,Fig Leaf Soy Candle,EMB-CAN-002,Candles,Emberlane Home Co.,40.0,10.26,520,active,2022-11-14,2025-01-15
+sea-salt-linen-candle,Sea Salt Linen Candle,EMB-CAN-003,Candles,Emberlane Home Co.,40.0,10.26,520,active,2022-11-14,2025-01-15
+amber-hearth-candle,Amber Hearth Candle,EMB-CAN-004,Candles,Emberlane Home Co.,45.0,11.76,560,active,2022-11-14,2025-01-15
+wild-mint-travel-tin,Wild Mint Travel Tin,EMB-CAN-005,Candles,Emberlane Home Co.,19.0,5.4,180,archived,2022-11-14,2024-08-15
+three-wick-fireside-candle,Three-Wick Fireside Candle,EMB-CAN-006,Candles,Emberlane Home Co.,68.0,18.56,1150,active,2022-11-14,2025-01-15
+pumpkin-clove-candle-seasonal,Pumpkin Clove Candle (Seasonal),EMB-CAN-007,Candles,Emberlane Home Co.,38.0,9.72,500,active,2022-11-14,2025-01-15
+winter-pine-candle-seasonal,Winter Pine Candle (Seasonal),EMB-CAN-008,Candles,Emberlane Home Co.,38.0,9.72,500,active,2022-11-14,2025-01-15
+fig-tobacco-candle,Fig & Tobacco Candle,EMB-CAN-009,Candles,Emberlane Home Co.,47.0,12.32,560,active,2025-10-01,2025-01-15
+reed-diffuser---cedar,Reed Diffuser - Cedar,EMB-DIF-001,Diffusers & Oils,Emberlane Home Co.,51.0,14.4,650,active,2022-11-14,2025-01-15
+reed-diffuser---fig,Reed Diffuser - Fig,EMB-DIF-002,Diffusers & Oils,Emberlane Home Co.,51.0,14.4,650,active,2022-11-14,2025-01-15
+essential-oil-trio,Essential Oil Trio,EMB-DIF-003,Diffusers & Oils,Emberlane Home Co.,36.0,8.84,260,active,2022-11-14,2025-01-15
+ultrasonic-stone-diffuser,Ultrasonic Stone Diffuser,EMB-DIF-004,Diffusers & Oils,Emberlane Home Co.,72.0,27.88,780,active,2022-11-14,2025-01-15
+diffuser-refill-200ml,Diffuser Refill 200ml,EMB-DIF-005,Diffusers & Oils,Emberlane Home Co.,28.0,5.72,300,active,2022-11-14,2025-01-15
+stonewashed-linen-duvet-cover---queen,Stonewashed Linen Duvet Cover - Queen,EMB-BED-001,Bedding,Emberlane Home Co.,242.0,82.08,1700,active,2022-11-14,2025-01-15
+stonewashed-linen-duvet-cover---king,Stonewashed Linen Duvet Cover - King,EMB-BED-002,Bedding,Emberlane Home Co.,273.0,92.88,1950,active,2022-11-14,2025-01-15
+linen-sheet-set---queen,Linen Sheet Set - Queen,EMB-BED-003,Bedding,Emberlane Home Co.,210.0,73.26,1600,active,2022-11-14,2025-01-15
+linen-sheet-set---king,Linen Sheet Set - King,EMB-BED-004,Bedding,Emberlane Home Co.,242.0,84.36,1850,active,2022-11-14,2025-01-15
+percale-pillowcase-pair,Percale Pillowcase Pair,EMB-BED-005,Bedding,Emberlane Home Co.,51.0,15.84,420,active,2022-11-14,2025-01-15
+waffle-knit-throw-blanket,Waffle Knit Throw Blanket,EMB-BED-006,Bedding,Emberlane Home Co.,104.0,37.24,1100,active,2022-11-14,2025-01-15
+merino-wool-blanket,Merino Wool Blanket,EMB-BED-007,Bedding,Emberlane Home Co.,189.0,78.32,1500,active,2022-11-14,2025-01-15
+turkish-cotton-bath-towel,Turkish Cotton Bath Towel,EMB-BTH-001,Bath and Towels,Emberlane Home Co.,36.0,11.9,650,active,2022-11-14,2025-01-15
+turkish-cotton-towel-set-6pc,Turkish Cotton Towel Set (6pc),EMB-BTH-002,Bath & Towels,Emberlane Home Co.,125.0,43.66,2600,active,2022-11-14,2025-01-15
+waffle-bath-robe,Waffle Bath Robe,EMB-BTH-003,Bath & Towels,Emberlane Home Co.,104.0,39.2,1200,active,2022-11-14,2025-01-15
+linen-shower-curtain,Linen Shower Curtain,EMB-BTH-004,Bath & Towels,Emberlane Home Co.,93.0,33.44,900,archived,2022-11-14,2025-06-30
+ribbed-bath-mat,Ribbed Bath Mat,EMB-BTH-005,Bath & Towels,Emberlane Home Co.,45.0,15.12,800,active,2022-11-14,2025-01-15
+stoneware-mug-set-4,Stoneware Mug Set (4),EMB-KIT-001,Kitchen & dining ,Emberlane Home Co.,59.0,19.04,1600,active,2022-11-14,2025-01-15
+linen-napkins-set-of-4,Linen Napkins (Set of 4),EMB-KIT-002,Kitchen & Dining,Emberlane Home Co.,38.0,10.8,300,active,2022-11-14,2025-01-15
+linen-tablecloth,Linen Tablecloth,EMB-KIT-003,Kitchen & Dining,Emberlane Home Co.,93.0,29.92,900,active,2022-11-14,2025-01-15
+olivewood-serving-board,Olivewood Serving Board,EMB-KIT-004,Kitchen & Dining,Emberlane Home Co.,68.0,25.6,1300,active,2022-11-14,2025-01-15
+ceramic-pour-over-set,Ceramic Pour-Over Set,EMB-KIT-005,Kitchen & Dining,Emberlane Home Co.,76.0,30.24,1100,active,2022-11-14,2025-01-15
+stoneware-dinner-plates-4,Stoneware Dinner Plates (4),EMB-KIT-006,Kitchen & Dining,Emberlane Home Co.,89.0,31.92,3200,active,2022-11-14,2025-01-15
+glass-carafe-tumbler,Glass Carafe & Tumbler,EMB-KIT-007,Kitchen & Dining,Emberlane Home Co.,40.0,13.68,700,active,2022-11-14,2025-01-15
+linen-apron,Linen Apron,EMB-KIT-008,Kitchen & Dining,Emberlane Home Co.,49.0,,350,active,2025-04-01,2025-01-15
+hand-thrown-bud-vase,Hand-Thrown Bud Vase,EMB-DEC-001,home decor,Emberlane Home Co.,34.0,12.16,450,active,2022-11-14,2025-01-15
+jute-round-rug-4ft,Jute Round Rug 4ft,EMB-DEC-002,Home Decor,Emberlane Home Co.,157.0,66.6,4200,active,2022-11-14,2025-01-15
+woven-storage-basket,Woven Storage Basket,EMB-DEC-003,Home Decor,Emberlane Home Co.,61.0,24.36,900,active,2022-11-14,2025-01-15
+linen-cushion-cover,Linen Cushion Cover,EMB-DEC-004,Home Decor,Emberlane Home Co.,47.0,14.08,350,active,2022-11-14,2025-01-15
+brass-taper-candle-holders-pair,Brass Taper Candle Holders (Pair),EMB-DEC-005,Home Decor,Emberlane Home Co.,55.0,20.8,700,active,2022-11-14,2025-01-15
+dried-botanical-bundle,Dried Botanical Bundle,EMB-DEC-006,Home Decor,Emberlane Home Co.,30.0,,250,active,2022-11-14,2025-01-15
+arched-wall-mirror,Arched Wall Mirror,EMB-DEC-007,Home Decor,Emberlane Home Co.,199.0,86.48,5200,active,2022-11-14,2025-01-15
+ceramic-table-lamp,Ceramic Table Lamp,EMB-DEC-008,Home Decor,Emberlane Home Co.,167.0,71.1,3000,active,2025-03-01,2025-01-15
+boucle-cushion-cover,Boucle Cushion Cover,EMB-DEC-009,Home Decor,Emberlane Home Co.,57.0,18.36,420,active,2025-09-01,2025-01-15
+cozy-night-in-gift-box,Cozy Night In Gift Box,EMB-GFT-001,Gift Sets,Emberlane Home Co.,98.0,33.12,1500,active,2022-11-14,2025-01-15
+mini-candle-discovery-set,Mini Candle Discovery Set,EMB-GFT-002,Gift Sets,Emberlane Home Co.,51.0,14.4,700,active,2022-11-14,2025-01-15
+hostess-gift-set,Hostess Gift Set,EMB-GFT-003,Gift Sets,Emberlane Home Co.,72.0,,1100,active,2022-11-14,2025-01-15
+self-care-bath-box,Self-Care Bath Box,EMB-GFT-004,Gift Sets,Emberlane Home Co.,83.0,27.3,1300,active,2022-11-14,2025-01-15
+stonewashed-linen-duvet-cover---queen,Stonewashed Linen Duvet Cover - Queen,EMB-BED-001,Bedding,Emberlane Home Co.,228.0,70.68,1700,active,2022-11-14,2023-06-02
+stonewashed-linen-duvet-cover---king,Stonewashed Linen Duvet Cover - King,EMB-BED-002,Bedding,Emberlane Home Co.,258.0,79.98,1950,active,2022-11-14,2023-06-02
+linen-sheet-set---queen,Linen Sheet Set - Queen,EMB-BED-003,Bedding,Emberlane Home Co.,198.0,63.36,1600,active,2022-11-14,2023-06-02
+linen-sheet-set---king,Linen Sheet Set - King,EMB-BED-004,Bedding,Emberlane Home Co.,228.0,72.96,1850,active,2022-11-14,2023-06-02
+turkish-cotton-towel-set-6pc,Turkish Cotton Towel Set (6pc),EMB-BTH-002,Bath & Towels,Emberlane Home Co.,118.0,38.94,2600,active,2022-11-14,2023-06-02
+three-wick-fireside-candle,Three-Wick Fireside Candle,EMB-CAN-006,Candles,Emberlane Home Co.,64.0,16.0,1150,active,2022-11-14,2023-06-02
