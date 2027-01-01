@@ -1,12 +1,29 @@
 <h1 align="center">Emberlane Home Co.: Scaling Decisions</h1>
 
 <p align="center">
-<b>Where should a direct-to-consumer home-goods brand on Shopify put its next marketing dollar, and how fast can it grow without losing money? <i>(Work in progress: the headline result goes here once the analysis is done.)</i></b>
+<img src="reports/figures/q31_budget_split.png" width="900" alt="Next year's channel budget against the last 12 months">
+</p>
+
+<p align="center">
+<b>Where a direct-to-consumer home-goods brand on Shopify should put its next marketing dollar (46.8K customers, Dec 2022 – Nov 2026). The business earns back 2.4 times what it spends on acquisition, but only pop-ups clear 3:1, Meta prospecting really causes 72% of the customers it's credited with, and TikTok loses money. Moving budget to Google and partners would buy today's customers for \$85K less, or 15% more customers for 23% more spend at 2.2:1.</b>
 </p>
 
 <p align="center">
 <code>Python</code> · <code>pandas</code> · <code>Matplotlib</code> · <code>SciPy</code> · <code>Jupyter</code> · <code>LTV:CAC</code> · <code>Payback</code> · <code>Incrementality</code> · <code>Budget allocation</code>
 </p>
+
+---
+
+## In 30 seconds: question → insight → action
+
+| Business question | What the data shows | Recommended action |
+|---|---|---|
+| Which channels earn back their cost, and how fast? | On 24-month margin the business returns **2.4:1**. Only pop-ups clear 3:1 (3.7:1); Google returns 2.3:1, Meta 1.4:1 and **TikTok 0.8:1**. Pop-ups, Google and affiliates pay back on the first order; Meta takes 7 months. | Fund channels by margin LTV:CAC and payback, not platform-reported ROAS. |
+| Where does extra spend stop paying? | No diminishing returns within the budgets run so far, but at the same spend a customer costs **7–14% more each year**. Google's next customer is still worth more than it costs; Meta's isn't. | Move growth money to Google; hold Meta. |
+| Did the Meta pause and the TikTok cut work? | Meta prospecting caused about **72% of the customers credited to it**, so each caused customer costs \$72–84 against \$80 of margin. Cutting TikTok saved \$3,800 a month and **total new customers didn't fall**. | Trim Meta prospecting; keep TikTok off. |
+| Is international worth investing in? | Margin per order is \$34 in Canada, \$25 in Australia and \$15 in the UK against \$52 in the US, lost mostly to unrecovered shipping and VAT/GST inside prices. The UK only just covers its CAC. | Fix shipping prices before spending abroad; Canada first. |
+| What would raise LTV cheapest? | Emails and texts don't lift repeat rates, and raising free shipping to \$85 cut margin. **55% of orders are a single item**, and a second item adds \$28 of margin for \$2.50 more fulfilment. | Build bundles and second-item offers. |
+| How should next year's budget be split? | **+15% new customers costs about \$599K (+23%) at 2.2:1**: double Google, grow partners by half, trim Meta by a sixth, stop TikTok. Q4 should get 30% of it. | Adopt the plan; ramp Google in steps and test it with a geo holdout. |
 
 ---
 
@@ -185,7 +202,24 @@ A 2:1 floor allows about 20% growth. CAC barely moves through the year, so spend
 
 ## 5. Recommendations
 
-*To come.*
+1. **Budget on margin LTV:CAC and on caused customers, not on platform reports.** Meta's dashboard claims twice the customers its prospecting ads cause, and TikTok's put a purchase at \$35 when a new customer cost \$75. Judge each channel on 24-month contribution margin against spend, adjusted for what tests show it really causes.
+2. **Make Google the growth channel, in steps.** It is the only ad channel whose next customer is still worth more than it costs. The plan doubles it, which means monthly spend above anything run so far, so raise it through the first half of the year and run a geo holdout before Q4 to check how many of its customers it really causes.
+3. **Grow partners to the limit of supply.** Pop-ups (3.7:1), affiliates and influencers bring the cheapest customers. Book more events, widen the affiliate network, and pay creators on customers who come back.
+4. **Trim Meta prospecting and cut retargeting first.** Per customer it really causes, prospecting only breaks even, and retargeting returns 0.6:1 on last click alone.
+5. **Keep TikTok off.** Only 20% of its customers order again within a year (36% for Meta and Google), and more than halving its spend didn't reduce total new customers.
+6. **Plan for rising costs.** CAC rises 7–14% a year at the same spend, so a flat budget shrinks the business by about 3%. Growth targets need budget increases to match.
+7. **Follow demand through the year.** CAC barely changes by month, so give October–December 30% of the budget, with November the largest month.
+8. **Fix international unit economics before spending there.** Price international shipping closer to the \$29 the 3PL charges, and set UK and Australian prices with VAT/GST and the weaker pound in mind. Canada can take a small test budget now.
+9. **Raise LTV through the basket.** Bundles, gift sets and second-item offers are the cheapest lever; roll back the \$85 free-shipping threshold, and test emails and texts with a holdout before giving them credit.
+
+### Limitations
+
+- **Tests are short and few.** Meta's incrementality comes from one two-week pause (95% range 6–100%), and TikTok's from one cut. Google has never been tested; the plan assumes all its customers are caused by the ads.
+- **The spend response is extrapolated.** It is fitted on monthly data within the budgets actually run. The plan's Google spend is above any month so far, which is why it caps each ad channel at double today's spend.
+- **Country CAC is estimated.** Ad spend isn't split by country, so each country's customers carry their channel's average CAC.
+- **Illustrative levers.** The refill and bundle sizes assume one in ten customers take the offer; they rank the levers, they don't forecast them.
+- **Organic held flat.** The budget plan holds organic, direct and email customers at last year's level, although they grew 7%.
+- **Synthetic dataset.** The figures demonstrate the method and its business use, not results for a real store.
 
 ---
 
